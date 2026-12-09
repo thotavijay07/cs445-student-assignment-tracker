@@ -10,7 +10,12 @@ Open http://127.0.0.1:8000. The demo accounts are demo@example.com / DemoPass123
 
 ## Tests
 
-From this folder, run: python -m unittest -v test_server.py
+From this folder, run `python -m pip install -r requirements-dev.txt`, then
+`python -m pytest -v`. To include the coverage report, run
+`python -m pytest -v --cov=server --cov-report=term-missing`.
+
+The tests use Python's `unittest.TestCase` assertions, which pytest collects.
+Jest is for JavaScript projects and is not needed for this Python prototype.
 
 The SQLite database is created as tracker.sqlite3 when the server first runs. Delete that file to reset the demo data.
 

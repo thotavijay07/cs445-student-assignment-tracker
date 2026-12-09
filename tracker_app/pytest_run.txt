@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\abboj\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\abboj\Documents\ChatGPT\Software engineering assignment\tracker_app
+plugins: cov-7.1.0
+collecting ... collected 5 items
+
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied PASSED [ 20%]
+test_server.py::TrackerHTTPTests::test_uc01_invalid_login_and_signout PASSED [ 40%]
+test_server.py::TrackerHTTPTests::test_uc02_required_fields_rejected_without_save PASSED [ 60%]
+test_server.py::TrackerHTTPTests::test_uc02_valid_create_and_owner_set_from_session PASSED [ 80%]
+test_server.py::TrackerHTTPTests::test_uc03_due_order_and_overdue_display PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.5-final-0 _______________
+
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+server.py     240     35    85%   39-41, 129, 139, 168-169, 177-178, 206, 210-212, 217-220, 239, 317, 322, 324-325, 343, 347-348, 406-409, 412-414, 424, 436-439, 443
+-----------------------------------------
+TOTAL         240     35    85%
+============================== 5 passed in 4.82s ==============================
