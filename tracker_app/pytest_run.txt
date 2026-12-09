@@ -3,20 +3,62 @@ platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\abboj\Ap
 cachedir: .pytest_cache
 rootdir: C:\Users\abboj\Documents\ChatGPT\Software engineering assignment\tracker_app
 plugins: cov-7.1.0
-collecting ... collected 5 items
+collecting ... collected 13 items
 
-test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied PASSED [ 20%]
-test_server.py::TrackerHTTPTests::test_uc01_invalid_login_and_signout PASSED [ 40%]
-test_server.py::TrackerHTTPTests::test_uc02_required_fields_rejected_without_save PASSED [ 60%]
-test_server.py::TrackerHTTPTests::test_uc02_valid_create_and_owner_set_from_session PASSED [ 80%]
+test_features.py::test_fr06_edit_notes_due_and_validation PASSED         [  7%]
+test_features.py::test_fr07_delete_requires_confirmation PASSED          [ 15%]
+test_features.py::test_nfr03_owner_isolation_for_edit_delete PASSED      [ 23%]
+test_features.py::test_fr14_progress_counts_pending_completed_overdue PASSED [ 30%]
+test_features.py::test_fr12_fr13_reminder_once_failure_log_and_due_change PASSED [ 38%]
+test_features.py::test_fr12_disabled_and_past_reminder_time PASSED       [ 46%]
+test_features.py::test_fr04_disabled_account_denies_login_and_active_session PASSED [ 53%]
+test_features.py::test_nfr06_backup_restore_and_retention PASSED         [ 61%]
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied PASSED [ 69%]
+test_server.py::TrackerHTTPTests::test_uc01_invalid_login_and_signout PASSED [ 76%]
+test_server.py::TrackerHTTPTests::test_uc02_required_fields_rejected_without_save PASSED [ 84%]
+test_server.py::TrackerHTTPTests::test_uc02_valid_create_and_owner_set_from_session PASSED [ 92%]
 test_server.py::TrackerHTTPTests::test_uc03_due_order_and_overdue_display PASSED [100%]
 
+============================== warnings summary ===============================
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied
+  C:\Users\abboj\AppData\Local\Programs\Python\Python314\Lib\email\feedparser.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000017C59FD8B80>
+    self._lines = deque()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied
+  C:\Users\abboj\AppData\Local\Programs\Python\Python314\Lib\email\feedparser.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000017C59FD89A0>
+    self._lines = deque()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied
+  C:\Users\abboj\AppData\Local\Programs\Python\Python314\Lib\email\feedparser.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000017C59FD8C70>
+    self._lines = deque()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied
+  C:\Users\abboj\AppData\Local\Programs\Python\Python314\Lib\email\feedparser.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000017C59FD8D60>
+    self._lines = deque()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+test_server.py::TrackerHTTPTests::test_nfr03_cross_account_update_denied
+  C:\Users\abboj\AppData\Local\Programs\Python\Python314\Lib\email\feedparser.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000017C59FD8E50>
+    self._lines = deque()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.14.5-final-0 _______________
 
-Name        Stmts   Miss  Cover   Missing
------------------------------------------
-server.py     240     35    85%   39-41, 129, 139, 168-169, 177-178, 206, 210-212, 217-220, 239, 317, 322, 324-325, 343, 347-348, 406-409, 412-414, 424, 436-439, 443
------------------------------------------
-TOTAL         240     35    85%
-============================== 5 passed in 4.82s ==============================
+Name             Stmts   Miss  Cover   Missing
+----------------------------------------------
+maintenance.py      71     40    44%   25, 32-33, 41, 45, 51-93, 97
+reminders.py        75     28    63%   27, 33-34, 38-52, 56-64, 96, 104, 126-130, 134
+server.py          397     71    82%   43-45, 104, 165, 175, 205-206, 214-215, 243, 247-249, 259-261, 270-273, 300, 349-350, 359, 420, 422, 424, 429, 433-435, 507-508, 519, 523-524, 609-621, 663-666, 669-671, 693-722, 726
+----------------------------------------------
+TOTAL              543    139    74%
+======================= 13 passed, 5 warnings in 12.05s =======================

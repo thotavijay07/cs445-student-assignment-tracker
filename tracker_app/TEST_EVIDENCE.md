@@ -1,33 +1,29 @@
 # Final demo test evidence
 
-Run date: 9 December 2026. Environment: local Windows Python 3.14, SQLite, loopback HTTP server. This is AI-run verification; student review remains pending.
+Run date: 9 December 2026. Environment: Windows Python 3.14.5, SQLite, loopback HTTP, pytest 9.2.0, pytest-cov 7.1.0. Tests were run by the AI; student review remains necessary before presenting code as independently verified.
 
-## Functional and boundary tests
+## Functional tests
 
-Command: `python -m pytest -v --cov=server --cov-report=term-missing`
+Command: `python -m pytest -v --cov=server --cov=reminders --cov=maintenance --cov-report=term-missing`
 
-Result: 5 tests passed in 4.82 seconds; `server.py` statement coverage was 85% (205 of 240 statements). Run on 9 December 2026 with Python 3.14.5, pytest 9.2.0, and pytest-cov 7.1.0. The unedited terminal output is saved in `pytest_run.txt`. This is test execution evidence for the local prototype, not proof that all SRS features are complete.
+Result: 13 tests passed. They exercise UC-01 sign-in/out, FR-02 generic login failure, FR-04 disabled accounts, UC-02/FR-05 required create fields, FR-06 edit fields and due changes, FR-07 confirmation-gated deletion, FR-08 status, UC-03/FR-09 ordering, FR-10 filtering, FR-11 Overdue labels, FR-12/13 reminder preference/timing/one-attempt delivery/failure logging, FR-14 progress counts, and NFR-03 owner isolation for read/update/delete. NFR-06 backup integrity/retention and restore are also checked.
 
-| Test | IDs | Observed result |
-| --- | --- | --- |
-| Invalid sign-in and sign-out | UC-01, FR-02, FR-03 | Generic error; session ended |
-| Missing create fields | UC-02, FR-05 | HTTP 400, field-specific errors, zero records |
-| Valid create | UC-02, FR-05, NFR-03 | Pending record saved under session owner |
-| Due order and Overdue display | UC-03, FR-09, FR-11 | Earlier due item first; late Pending item labeled Overdue |
-| Cross-account read/update | NFR-03 | Other account saw no private item; update returned 404; record unchanged |
+The suite checks a reminder provider failure: the outcome is stored as failed, the timestamp and assignment ID appear in the log, the failure category is recorded, and provider text that could contain sensitive details is not logged. Editing a due time resets its reminder schedule. Enabling a reminder after its 24-hour send time shows a warning and does not send it retroactively.
 
-The interactive browser check also completed sign-in, valid save, missing-title error, and Pending-to-Completed update. The Completed filter displayed the saved item.
+`server.py` statement coverage: 82%; `reminders.py`: 63%; `maintenance.py`: 44%. Combined coverage is 74%. The lower maintenance coverage is chiefly the interactive command-line entry point and SMTP provider configuration; the backup/restore and student-disable flows have direct tests.
 
 ## NFR-01 local load check
 
-Command: python benchmark.py
+Command: `python benchmark.py`
 
-Workload: 50 concurrent simulated student accounts, 500 Pending assignments per account, 3 waves of requests (150 total).
+Workload: 50 concurrent simulated student accounts, 500 assignments per account, 150 list requests in three waves. Result: p95 1.595 seconds; max 1.601 seconds; 150/150 requests under 2 seconds. This passes the stated local test threshold. It is not a deployed service measurement.
 
-Observed on the final repeat run: p95 = 1.429 seconds; maximum = 1.448 seconds; 150/150 requests finished within 2 seconds. Result: PASS for this local test environment. An earlier passing run measured p95 = 1.518 seconds.
+## Remaining requirements needing an environment or people
 
-The first load run failed with a connection reset because the default HTTP server listen queue was too small for 50 simultaneous connections. The server queue was increased to 128, then the same check passed. This measurement does not establish deployed availability, HTTPS, or cross-browser behavior.
+- NFR-02: HTTPS requires a deployed TLS 1.2+ reverse proxy. The local app binds only to loopback and refuses direct network HTTP.
+- NFR-04: conduct the moderated test with 10 first-time students; no participant results are claimed.
+- NFR-05: monthly 99.5% availability requires production hosting and monitoring; not measured locally.
+- NFR-07: run the latest two major Chrome, Edge, Firefox, and Safari versions at 375px and 1280px; not yet executed.
+- SMTP email delivery is configurable, but a real provider account and integration run are required to verify delivery. Local preview mode sends no email.
 
-## Workshop worksheet status
-
-The separate *Student Assignment Tracker Vibe Coding Workshop.docx* describes intended create/edit and reminder slices and mentions 11 passing tests for an earlier in-memory exercise. Its acceptance-criteria decisions and completion checkboxes are blank, and the associated 11-test code or run output was not found in the supplied project materials. This evidence file therefore reports only the five tests run against this repository's prototype. Edit and reminder behavior remain gaps.
+The separate *Student Assignment Tracker Vibe Coding Workshop.docx* is an incomplete worksheet. Its mention of 11 tests refers to an earlier exercise whose source and run output were not included. The results above come from the current application tests.
