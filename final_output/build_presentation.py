@@ -61,7 +61,7 @@ def image_contain(slide, path, x, y, w, h):
     slide.shapes.add_picture(str(path), Inches(x+(w-ww)/2), Inches(y+(h-hh)/2), Inches(ww), Inches(hh))
 
 # 1
-s=base("Student Assignment Tracker", "Final project demo", "0:20", "CS445 · Student Assignment Tracker", True)
+s=base("Student Assignment Tracker", "Final project demo", "0:00", "CS445 · Student Assignment Tracker", True)
 textbox(s,.85,1.25,11.7,1.05,"From requirements to a tested local application",31,WHITE,True)
 textbox(s,.9,2.65,10.8,1.45,"Kiran Reddy Kommula\nCS445 · Final presentation",19,RGBColor(193,225,226))
 textbox(s,.9,5.55,11.4,.8,"15-minute presentation  |  Live demo included  |  5-minute Q&A",17,WHITE)
@@ -72,27 +72,27 @@ textbox(s,.75,1.75,5.4,4.9,"STUDENT NEED\nTrack deadlines across courses, update
 textbox(s,6.5,1.75,5.9,4.8,"QUALITY TARGETS\nNFR-01: p95 list request ≤2 seconds at 50 users and 500 records each\nNFR-03: deny every cross-account access attempt\nNFR-02/04/05/06/07/08: TLS, usability, availability, backups, browsers, reminder logs\n\nUSE CASES\nUC-01 Sign in\nUC-02 Create assignment\nUC-03 View upcoming\nUC-04 Configure reminders",18,INK)
 
 # 3 use case diagrams
-s=base("The use cases define student and admin boundaries","Requirements model · A","1:00","UC-01–04 · FR-01–14 · NFR-03")
+s=base("The use cases define student and admin boundaries","Requirements model · A","0:45","UC-01–04 · FR-01–14 · NFR-03")
 image_contain(s,ASSETS/"srs_assignment_usecases.png",.7,1.65,5.7,4.8)
 image_contain(s,ASSETS/"srs_planning_usecases.png",6.7,1.65,5.8,4.8)
 
 # 4 model compare
-s=base("Phase 2 fixed a sequencing ambiguity from Phase 1","System models · A","1:00","UC-02 · FR-05 · NFR-03")
+s=base("Phase 2 fixed a sequencing ambiguity from Phase 1","System models · A","0:45","UC-02 · FR-05 · NFR-03")
 textbox(s,.85,1.85,5.5,4.5,"PHASE 1 · HUMAN-LED\nSequence diagram: 2/2\nActivity diagram: 2/2\nData-flow diagram: 1.5/2\n\nThe human model set out the main flow and ownership boundary.",19,INK)
 textbox(s,6.7,1.85,5.7,4.5,"PHASE 2 · AI-ASSISTED, REVIEWED\nFinal model scores: 2/2 each\n\nThe first AI sequence placed the server request before checking whether the request arrived. The reviewed revision moved that failure branch before processing; a lost reply after commit remains a documented edge case.",19,INK)
 
 # 5 architecture
-s=base("Layered design keeps private data behind the service","Proposed architecture · A","1:00","NFR-03 · NFR-01 · NFR-08")
+s=base("Layered design keeps private data behind the service","Proposed architecture · A","0:30","NFR-03 · NFR-01 · NFR-08")
 textbox(s,.9,1.85,5.6,4.9,"PROPOSED DESIGN\nWeb UI → application services → assignment repository → database\nReminder worker → email provider interface\n\nNFR-03 drove owner-scoped service/repository operations. NFR-01 informed indexed, bounded list queries.",20,INK)
 textbox(s,6.65,1.85,5.7,4.9,"RUNNING IMPLEMENTATION\nOne local Python HTTP server + SQLite\nSeparate reminder worker module and provider interface\nMaintenance CLI for accounts and backups\n\nThe submitted code is a local educational app, not a deployed version of the proposed production architecture.",19,INK)
 
 # 6 spec/prompt
-s=base("UC-02 rules drove the prompt and validation","Spec-driven coding · X","3:00","UC-02 · FR-05 · NFR-03")
+s=base("UC-02 rules drove the prompt and validation","Spec-driven coding · X","2:15","UC-02 · FR-05 · NFR-03")
 textbox(s,.75,1.7,5.8,5.0,"USER STORY\nAs a signed-in student, save an assignment and see it in Upcoming.\n\nRULES\nTitle, course, local due time, and IANA zone required. Missing field means field error and no save. Owner comes from session.\n\nGIVEN / WHEN / THEN\nGiven signed in and valid fields, when Save, then one owned Pending record appears.\nGiven a missing field, when Save, then show its error and save nothing.",16,INK)
 textbox(s,6.85,1.7,5.7,5.0,"PROMPT EXCERPT\n“Use Python and SQLite. Derive owner from session; scope each query and update. Reject missing UC-02 fields with field-specific errors. Add HTTP tests for valid save, missing fields, ordering, and cross-account denial.”\n\nAI PRODUCED\nInitial local server and tests. We added timezone data, fixed the overloaded listen queue, and expanded against remaining FRs: edit, confirmed delete, reminders, progress, admin disable, backups.\n\nCode/test status: X until student review.",15,INK)
 
 # 7 trace chain
-s=base("One feature traces from requirement through demo","End-to-end trace · X","1:00","FR-05 → UC-02 → model → spec → prompt → code → test → demo")
+s=base("One feature traces from requirement through demo","End-to-end trace · X","0:45","FR-05 → UC-02 → model → spec → prompt → code → test → demo")
 textbox(s,.9,2.0,11.6,3.9,"FR-05 required title/course/due/time zone\n↓\nUC-02 create assignment → assignment service / repository component\n↓\nSpec: invalid required field returns field error and saves nothing\n↓\nPrompt: enforce session owner and test missing fields\n↓\nCode: tracker_app/server.py → test_server.py::test_uc02_required_fields_rejected_without_save\n↓\nDemo: submit blank title; show error; Upcoming record count stays unchanged",20,INK)
 
 # 8 demo
